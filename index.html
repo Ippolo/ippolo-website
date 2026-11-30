@@ -17,7 +17,7 @@
     <!-- Open Graph -->
     <meta property="og:title" content="IPPOLO | Electronic Music Producer">
     <meta property="og:description" content="New EP 'Duality' is OUT NOW on The Purr. Listen and support.">
-    <meta property="og:url" content="https://ippolo-music.com"> 
+    <meta property="og:url" content="https://ippolo.com"> 
     <meta property="og:image" content="cover.jpg"> 
     <meta property="og:type" content="music.musician">
 
@@ -393,7 +393,7 @@
         /* Индикатор прокрутки */
         .scroll-indicator {
             position: absolute;
-            bottom: 28px;
+            bottom: 24px;
             left: 0;
             right: 0;
             margin: 0 auto;
@@ -408,6 +408,7 @@
             font-size: 10px;
             letter-spacing: 3px;
             text-transform: uppercase;
+            transition: opacity 0.3s ease;
         }
 
         .scroll-mouse {
@@ -438,7 +439,7 @@
             100% { opacity: 0; transform: translate(-50%, 14px); }
         }
 
-        /* === 2.5. СЕКЦИЯ ГЛАВНОГО РЕЛИЗА === */
+        /* === 2.5. СЕКЦИЯ ГЛАВНОГО РЕЛИЗА (DUALITY EP) === */
         .upcoming-section {
             padding: 90px 20px 50px;
             background: linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(0,0,0,0.58));
@@ -454,11 +455,11 @@
             border: 1px solid rgba(255, 255, 255, 0.09);
             border-radius: 20px;
             padding: 40px;
-            max-width: 900px;
+            max-width: 920px;
             width: 100%;
             display: flex;
             align-items: center;
-            gap: 50px;
+            gap: 45px;
             position: relative;
             overflow: hidden;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(0, 229, 255, 0.05);
@@ -527,13 +528,13 @@
         .eq-bars span:nth-child(3) { height: 6px; animation-delay: 0.5s; }
 
         @keyframes eqPulse {
-            0% { transform: scaleY(0.35); }
+            0% { transform: scaleY(0.32); }
             100% { transform: scaleY(1); }
         }
 
         .upcoming-cover-wrap {
-            width: 250px;
-            height: 250px;
+            width: 265px;
+            height: 265px;
             border-radius: 12px;
             overflow: hidden;
             flex-shrink: 0;
@@ -560,6 +561,7 @@
             text-align: left;
             position: relative;
             z-index: 2;
+            min-width: 0;
         }
 
         .upcoming-label {
@@ -567,16 +569,16 @@
             font-size: 13px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             font-weight: 500;
             font-family: 'Montserrat', sans-serif; 
         }
 
         .upcoming-title {
             font-family: 'Montserrat', sans-serif;
-            font-size: 45px;
+            font-size: 44px;
             font-weight: 900;
-            margin: 0 0 15px 0;
+            margin: 0 0 10px 0;
             line-height: 1;
             text-transform: uppercase;
             text-shadow: 0 0 20px rgba(255,255,255,0.12);
@@ -584,12 +586,105 @@
 
         .upcoming-date {
             font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
+            font-size: 13px;
             font-weight: 400;
-            color: #aaa;
-            margin-bottom: 30px;
+            color: #999;
+            margin-bottom: 18px;
             letter-spacing: 2px;
         }
+
+        /* Треклист внутри большой карточки Duality */
+        .featured-tracklist {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .featured-track-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            color: #ddd;
+            cursor: pointer;
+            transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.2s;
+            text-align: left;
+            font-family: 'Montserrat', sans-serif;
+            width: 100%;
+        }
+
+        .featured-track-row:hover {
+            background: rgba(0, 229, 255, 0.09);
+            border-color: rgba(0, 229, 255, 0.4);
+            color: #fff;
+        }
+
+        .featured-track-row.active {
+            background: rgba(0, 229, 255, 0.14);
+            border-color: #00e5ff;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.14);
+        }
+
+        .ftr-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .ftr-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: #00e5ff;
+            width: 18px;
+            flex-shrink: 0;
+        }
+
+        .ftr-name {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ftr-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            font-size: 11px;
+            color: #00e5ff;
+        }
+
+        .ftr-eq {
+            display: none;
+            align-items: flex-end;
+            gap: 2px;
+            height: 11px;
+        }
+
+        .upcoming-card.is-playing .featured-track-row.active .ftr-eq {
+            display: inline-flex;
+        }
+
+        .ftr-eq span {
+            width: 2px;
+            background: #00e5ff;
+            border-radius: 1px;
+            transform-origin: bottom;
+            animation: eqPulse 0.75s infinite ease-in-out alternate;
+        }
+
+        .ftr-eq span:nth-child(1) { height: 7px; animation-delay: 0s; }
+        .ftr-eq span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
+        .ftr-eq span:nth-child(3) { height: 8px; animation-delay: 0.45s; }
 
         .upcoming-actions {
             display: flex;
@@ -600,7 +695,7 @@
 
         .presave-btn {
             display: inline-block;
-            padding: 16px 38px;
+            padding: 15px 38px;
             background: transparent;
             color: #fff;
             border: 2px solid #fff;
@@ -637,37 +732,11 @@
             left: 100%;
         }
 
-        .preview-pill-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 26px;
-            background: rgba(0, 229, 255, 0.1);
-            color: #00e5ff;
-            border: 1px solid rgba(0, 229, 255, 0.45);
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            transition: 0.3s;
-        }
-
-        .preview-pill-btn:hover,
-        .upcoming-card.is-playing .preview-pill-btn {
-            background: #00e5ff;
-            color: #000;
-            border-color: #00e5ff;
-            box-shadow: 0 0 24px rgba(0, 229, 255, 0.5);
-        }
-
-        /* === КНОПКА PLAY ПОВЕРХ ОБЛОЖЕК === */
+        /* === КНОПКА PLAY И ШТОРКА ТРЕКЛИСТА ПОВЕРХ ОБЛОЖЕК === */
         .play-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.62) 100%);
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.62) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -680,6 +749,11 @@
         .cover-wrap:hover .play-overlay,
         .is-playing .play-overlay {
             opacity: 1;
+        }
+
+        .cover-wrap.drawer-open .play-overlay {
+            opacity: 0;
+            pointer-events: none;
         }
 
         .play-circle {
@@ -716,7 +790,161 @@
             box-shadow: 0 0 28px rgba(0, 229, 255, 0.65);
         }
 
-        /* На сенсорных экранах показываем аккуратный бейдж Play в углу, чтобы было понятно, что обложка кликабельна */
+        .cover-count-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            color: #00e5ff;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            z-index: 4;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .cover-count-badge.single-preview-badge {
+            border-color: rgba(255, 255, 255, 0.22);
+            color: rgba(255, 255, 255, 0.85);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cover-count-badge.single-preview-badge i {
+            color: #00e5ff;
+            font-size: 8px;
+        }
+
+        /* Выдвижная шторка треклиста поверх обложки в Latest Releases */
+        .cover-drawer {
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 10, 14, 0.93);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 5;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: translateY(102%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            cursor: default;
+            text-align: left;
+        }
+
+        .cover-wrap.drawer-open .cover-drawer {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .cd-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #00e5ff;
+            flex-shrink: 0;
+        }
+
+        .cd-close {
+            background: transparent;
+            border: none;
+            color: #999;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 2px 6px;
+            line-height: 1;
+        }
+
+        .cd-close:hover {
+            color: #fff;
+        }
+
+        .cd-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: auto 0;
+            overflow-y: auto;
+            padding: 4px 0;
+        }
+
+        .cd-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #ddd;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .cd-row:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: rgba(0, 229, 255, 0.45);
+            color: #fff;
+        }
+
+        .cd-row.active {
+            background: rgba(0, 229, 255, 0.16);
+            border-color: #00e5ff;
+            color: #fff;
+        }
+
+        .cd-row-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .cd-num {
+            font-size: 10px;
+            font-weight: 700;
+            color: #00e5ff;
+            flex-shrink: 0;
+        }
+
+        .cd-name {
+            font-size: 11.5px;
+            font-weight: 600;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .cd-icon {
+            font-size: 11px;
+            color: #00e5ff;
+            flex-shrink: 0;
+        }
+
         @media (hover: none) {
             .play-overlay {
                 opacity: 1;
@@ -826,17 +1054,52 @@
             letter-spacing: 2px;
         }
 
+        .card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .listen-btn {
-            display: inline-block;
-            padding: 12px 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 12px 24px;
             border: 1px solid #333;
             color: #fff;
             font-weight: 600;
-            font-size: 12px;
+            font-size: 11.5px;
             letter-spacing: 1px;
             border-radius: 30px;
             text-transform: uppercase;
-            margin-top: 5px; 
+        }
+
+        .tracks-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 18px;
+            border: 1px solid rgba(0, 229, 255, 0.38);
+            background: rgba(0, 229, 255, 0.08);
+            color: #00e5ff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 11.5px;
+            letter-spacing: 1px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tracks-toggle-btn:hover,
+        .tracks-toggle-btn.active {
+            background: #00e5ff;
+            border-color: #00e5ff;
+            color: #000;
+            box-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
         }
 
         .sp-btn:hover { background-color: #1DB954; border-color: #1DB954; color: white; box-shadow: 0 0 18px rgba(29, 185, 84, 0.45); }
@@ -844,7 +1107,7 @@
         .bp-btn:hover { background-color: #02FF95; border-color: #02FF95; color: black; box-shadow: 0 0 18px rgba(2, 255, 149, 0.45); }
         .fanlink-btn:hover { background-color: #00e5ff; border-color: #00e5ff; color: black; box-shadow: 0 0 18px rgba(0, 229, 255, 0.45); }
 
-        /* === 3.1. СЕКЦИЯ ПЛАТФОРМ === */
+        /* === 3.1. СЕКЦИЯ ПЛАТФОРМ (5 ПЛОЩАДОК) === */
         .platforms-section {
             padding: 20px 20px 100px;
             background-color: rgba(5, 5, 8, 0.68);
@@ -855,9 +1118,10 @@
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            gap: 70px;
+            gap: 55px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            max-width: 960px;
+            margin: 20px auto 0;
         }
 
         .platform-item {
@@ -867,7 +1131,7 @@
             transition: opacity 0.3s, transform 0.3s;
             opacity: 0.55;
             text-decoration: none;
-            width: 100px; 
+            width: 105px; 
         }
 
         .platform-item:hover {
@@ -879,21 +1143,21 @@
             display: flex;
             align-items: center; 
             justify-content: center; 
-            width: 80px;  
-            height: 80px; 
-            font-size: 60px; 
-            margin-bottom: 15px;
+            width: 76px;  
+            height: 76px; 
+            font-size: 54px; 
+            margin-bottom: 14px;
             color: #fff;
             transition: 0.3s;
         }
         
         .plat-sc .platform-icon {
-            font-size: 50px; 
-            transform: scale(1.2); 
+            font-size: 46px; 
+            transform: scale(1.15); 
         }
 
         .platform-name {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -910,6 +1174,12 @@
 
         .plat-sc:hover .platform-icon { color: #ff5500; text-shadow: 0 0 30px rgba(255, 85, 0, 0.6); }
         .plat-sc:hover .platform-name { color: #ff5500; }
+
+        .plat-am:hover .platform-icon { color: #FA243C; text-shadow: 0 0 30px rgba(250, 36, 60, 0.6); }
+        .plat-am:hover .platform-name { color: #FA243C; }
+
+        .plat-yt:hover .platform-icon { color: #FF0000; text-shadow: 0 0 30px rgba(255, 0, 0, 0.6); }
+        .plat-yt:hover .platform-name { color: #FF0000; }
 
         /* === 4. СЕКЦИЯ: БИОГРАФИЯ === */
         .bio-section {
@@ -1040,11 +1310,19 @@
             transform: scale(1.015);
         }
 
-        /* === 5. КОНТАКТЫ === */
+        /* === 5. КОНТАКТЫ + КОПИРОВАНИЕ ПОЧТЫ === */
         .contact-section {
             padding: 100px 20px 50px;
             text-align: center;
             background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(10,10,14,0.72) 100%);
+        }
+
+        .email-row {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .email-link {
@@ -1054,12 +1332,73 @@
             color: #fff;
             border-bottom: 2px solid rgba(255,255,255,0.2);
             padding-bottom: 5px;
+            cursor: pointer;
         }
         
         .email-link:hover {
             color: #00e5ff;
             border-color: #00e5ff;
             text-shadow: 0 0 12px rgba(0,229,255,0.5);
+        }
+
+        .copy-email-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .copy-email-btn:hover {
+            border-color: #00e5ff;
+            color: #00e5ff;
+            background: rgba(0, 229, 255, 0.12);
+            box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+        }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translate(-50%, 24px);
+            background: rgba(12, 16, 22, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid #00e5ff;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 229, 255, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2000;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .copy-toast i {
+            color: #00e5ff;
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        body.player-open .copy-toast {
+            bottom: 112px;
         }
 
         .socials { margin-top: 50px; }
@@ -1102,7 +1441,117 @@
 
         .footer-logo { width: 120px; height: auto; margin-bottom: 10px; opacity: 0.8; }
 
-        /* === 6. ВСТРОЕННЫЙ МИНИ-ПЛЕЕР === */
+        /* === 6. ВСТРОЕННЫЙ МИНИ-ПЛЕЕР + ВЫДВИЖНОЙ ТРЕКЛИСТ === */
+        .mp-drawer {
+            position: fixed;
+            bottom: 98px;
+            left: 50%;
+            transform: translate(-50%, 16px);
+            width: min(940px, calc(100% - 32px));
+            background: rgba(10, 12, 16, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            border-radius: 16px;
+            padding: 14px 18px;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 229, 255, 0.12);
+            z-index: 1499;
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .mp-drawer.open {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mp-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .mp-drawer-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #00e5ff;
+        }
+
+        .mp-drawer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 230px;
+            overflow-y: auto;
+        }
+
+        .mp-drawer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            color: #ccc;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            text-align: left;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+            width: 100%;
+        }
+
+        .mp-drawer-row:hover {
+            background: rgba(0, 229, 255, 0.09);
+            border-color: rgba(0, 229, 255, 0.35);
+            color: #fff;
+        }
+
+        .mp-drawer-row.active {
+            background: rgba(0, 229, 255, 0.15);
+            border-color: #00e5ff;
+            color: #fff;
+        }
+
+        .mp-drawer-row-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .mp-drawer-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: #00e5ff;
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .mp-drawer-name {
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mp-drawer-tag {
+            font-size: 10px;
+            color: #77828c;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
         .mini-player {
             position: fixed;
             bottom: 20px;
@@ -1118,9 +1567,9 @@
             box-shadow: 0 20px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 229, 255, 0.12);
             z-index: 1500;
             display: grid;
-            grid-template-columns: minmax(180px, 1.15fr) minmax(240px, 1.6fr) auto;
+            grid-template-columns: minmax(190px, 1.2fr) minmax(240px, 1.5fr) auto;
             align-items: center;
-            gap: 20px;
+            gap: 18px;
             opacity: 0;
             pointer-events: none;
             transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
@@ -1168,7 +1617,7 @@
         }
 
         .mp-title {
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #fff;
             white-space: nowrap;
@@ -1180,7 +1629,7 @@
             display: inline-flex;
             align-items: flex-end;
             gap: 2px;
-            height: 11px;
+            height: 13px;
             opacity: 0;
             transition: opacity 0.25s;
             flex-shrink: 0;
@@ -1191,21 +1640,23 @@
         }
 
         .mp-eq span {
-            width: 2px;
+            width: 2.5px;
             background: #00e5ff;
-            border-radius: 1px;
+            border-radius: 1.5px;
             box-shadow: 0 0 6px #00e5ff;
-            animation: eqPulse 0.8s infinite ease-in-out alternate;
+            transform-origin: bottom;
+            animation: eqPulse 0.72s infinite ease-in-out alternate;
         }
 
-        .mp-eq span:nth-child(1) { height: 5px; animation-delay: 0s; }
-        .mp-eq span:nth-child(2) { height: 11px; animation-delay: 0.2s; }
-        .mp-eq span:nth-child(3) { height: 7px; animation-delay: 0.45s; }
+        .mp-eq span:nth-child(1) { height: 7px; animation-delay: 0s; }
+        .mp-eq span:nth-child(2) { height: 13px; animation-delay: 0.18s; }
+        .mp-eq span:nth-child(3) { height: 9px; animation-delay: 0.42s; }
+        .mp-eq span:nth-child(4) { height: 12px; animation-delay: 0.12s; }
 
         .mp-sub {
             font-size: 11px;
             color: #8c96a0;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             margin-top: 3px;
             white-space: nowrap;
@@ -1315,7 +1766,30 @@
         .mp-right {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+        }
+
+        .mp-list-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ccc;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .mp-list-btn:hover,
+        .mp-list-btn.active {
+            background: rgba(0, 229, 255, 0.16);
+            border-color: #00e5ff;
+            color: #00e5ff;
         }
 
         .mp-volume {
@@ -1325,7 +1799,7 @@
         }
 
         .mp-vol-bar {
-            width: 68px;
+            width: 60px;
             height: 14px;
             display: flex;
             align-items: center;
@@ -1376,9 +1850,12 @@
             transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
+        /* === АДАПТИВ ПОД СМАРТФОНЫ === */
         @media (max-width: 768px) {
             h1 { font-size: 52px; letter-spacing: 4px; }
-            .music-grid { gap: 35px; }
+            .subtitle { font-size: 12px; letter-spacing: 2px; padding: 9px 20px; }
+            .section-title { font-size: 28px; letter-spacing: 4px; margin-bottom: 45px; }
+            .music-grid { gap: 32px; }
             .release-card { width: 100%; max-width: 350px; }
             .bio-container {
                 flex-direction: column-reverse;
@@ -1387,26 +1864,42 @@
             .upcoming-card {
                 flex-direction: column;
                 text-align: center;
-                gap: 30px;
-                padding: 30px 20px;
+                gap: 24px;
+                padding: 30px 18px;
             }
-            .upcoming-content { text-align: center; }
+            .upcoming-content { text-align: center; width: 100%; }
             .upcoming-title { font-size: 32px; }
             .upcoming-cover-wrap {
                 width: 100%;
-                max-width: 250px;
+                max-width: 240px;
                 height: auto;
                 aspect-ratio: 1 / 1;
             }
+            .featured-track-row { padding: 10px 12px; }
+            .ftr-name { font-size: 12px; }
             .upcoming-actions {
                 justify-content: center;
             }
             .bio-text { text-align: center; }
             .labels-row { text-align: center; }
-            .labels-list { justify-content: center; } 
-            .platforms-grid { gap: 40px; }
-            .platform-icon { font-size: 50px; }
+            .labels-list { justify-content: center; gap: 28px; } 
+
+            /* 5 платформ аккуратно в 3 + 2 на телефоне */
+            .platforms-grid {
+                gap: 28px 20px;
+                max-width: 340px;
+            }
+            .platform-item { width: 88px; }
+            .platform-icon { width: 64px; height: 64px; font-size: 44px; margin-bottom: 10px; }
+            .plat-sc .platform-icon { font-size: 38px; }
+            .platform-name { font-size: 10.5px; letter-spacing: 1.5px; }
+
             .social-icon { margin: 0 14px; }
+
+            body.player-open .scroll-indicator {
+                opacity: 0 !important;
+                pointer-events: none;
+            }
 
             /* Адаптив мини-плеера на телефоне */
             .mini-player {
@@ -1415,8 +1908,13 @@
                 padding: 12px 14px;
                 grid-template-columns: 1fr auto;
                 grid-template-rows: auto auto;
-                gap: 10px 12px;
+                gap: 10px 10px;
                 border-radius: 14px;
+            }
+            .mp-drawer {
+                bottom: 122px;
+                width: calc(100% - 20px);
+                padding: 12px 14px;
             }
             .mp-track {
                 grid-column: 1;
@@ -1425,7 +1923,7 @@
             .mp-right {
                 grid-column: 2;
                 grid-row: 1;
-                gap: 10px;
+                gap: 8px;
             }
             .mp-volume {
                 display: none;
@@ -1435,9 +1933,21 @@
                 grid-row: 2;
                 gap: 6px;
             }
+            body.player-open .copy-toast {
+                bottom: 128px;
+            }
             body.player-open footer {
                 padding-bottom: 185px;
             }
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 44px; letter-spacing: 3px; }
+            .cover-drawer { padding: 10px; }
+            .cd-row { padding: 7px 8px; }
+            .cd-name { font-size: 11px; }
+            .email-link { font-size: 17px; word-break: break-word; }
+            .social-icon { margin: 0 11px; font-size: 25px; }
         }
     </style>
 </head>
@@ -1481,14 +1991,14 @@
 
     <section class="hero" id="home">
         <!-- БЛОК ВИДЕО -->
-        <video autoplay muted loop playsinline preload="auto" class="video-bg">
+        <video autoplay muted loop playsinline preload="auto" poster="cover.jpg" class="video-bg">
             <source src="hero.mp4" type="video/mp4">
         </video>
 
         <div class="hero-content">
             <h1 id="hero-title">IPPOLO</h1>
             <div class="subtitle">Electronic Music Producer • DJ</div>
-            <a href="#music" class="hero-btn magnetic">Listen Mixes</a>
+            <a href="#music" class="hero-btn magnetic">Listen Music</a>
         </div>
 
         <a href="#featured" class="scroll-indicator" aria-label="Scroll down">
@@ -1497,10 +2007,10 @@
         </a>
     </section>
 
-    <!-- === АНОНС DUALITY === -->
+    <!-- === АНОНС DUALITY (2 ТРЕКА В КАРТОЧКЕ) === -->
     <section class="upcoming-section" id="featured">
         
-        <div class="upcoming-card anim-reveal tilt-card" data-track-card="0">
+        <div class="upcoming-card anim-reveal tilt-card" data-release-card="duality">
             <div class="upcoming-badge">
                 <span class="eq-bars" aria-hidden="true">
                     <span></span><span></span><span></span>
@@ -1508,8 +2018,8 @@
                 OUT NOW
             </div>
             
-            <div class="upcoming-cover-wrap play-trigger" data-track-index="0" role="button" tabindex="0" aria-label="Play Duality preview">
-                <img src="duality-cover.jpg" alt="Duality EP Cover" class="upcoming-img" loading="lazy" decoding="async" width="250" height="250">
+            <div class="upcoming-cover-wrap play-trigger" data-track-index="0" role="button" tabindex="0" aria-label="Play Duality EP">
+                <img src="duality-cover.jpg" alt="Duality EP Cover" class="upcoming-img" loading="lazy" decoding="async" width="265" height="265">
                 <div class="play-overlay">
                     <div class="play-circle"><i class="fas fa-play"></i></div>
                 </div>
@@ -1521,14 +2031,35 @@
                 <h2 class="upcoming-title">DUALITY</h2> 
                 
                 <div class="upcoming-date">AVAILABLE ON ALL PLATFORMS</div>
+
+                <div class="featured-tracklist">
+                    <button type="button" class="featured-track-row" data-track-row="0">
+                        <span class="ftr-left">
+                            <span class="ftr-num">01</span>
+                            <span class="ftr-name">Ippolo - Inua (Extended Mix)</span>
+                        </span>
+                        <span class="ftr-right">
+                            <span class="ftr-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <i class="fas fa-play ftr-icon"></i>
+                        </span>
+                    </button>
+
+                    <button type="button" class="featured-track-row" data-track-row="1">
+                        <span class="ftr-left">
+                            <span class="ftr-num">02</span>
+                            <span class="ftr-name">Ippolo - Lumina (Extended Mix)</span>
+                        </span>
+                        <span class="ftr-right">
+                            <span class="ftr-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <i class="fas fa-play ftr-icon"></i>
+                        </span>
+                    </button>
+                </div>
                 
                 <div class="upcoming-actions">
                     <a href="https://go.protonradio.com/r/rlBSuD-GtyTc4" target="_blank" class="presave-btn magnetic">
                         LISTEN NOW
                     </a>
-                    <button type="button" class="preview-pill-btn play-trigger" data-track-index="0">
-                        <i class="fas fa-play"></i> <span>Preview</span>
-                    </button>
                 </div>
             </div>
         </div>
@@ -1540,24 +2071,63 @@
         
         <div class="music-grid stagger-group" data-stagger="120">
 
-            <div class="release-card stagger-item tilt-card" data-track-card="1">
-                <div class="cover-wrap play-trigger" data-track-index="1" role="button" tabindex="0" aria-label="Play Spirit Drift preview">
+            <!-- SPIRIT DRIFT (3 ТРЕКА, ПОДПИСЬ SINGLE) -->
+            <div class="release-card stagger-item tilt-card" data-release-card="spirit-drift">
+                <div class="cover-wrap play-trigger" data-track-index="2" role="button" tabindex="0" aria-label="Play Spirit Drift">
+                    <span class="cover-count-badge">3 Tracks</span>
                     <img src="spirit-drift.jpg" alt="Spirit Drift Cover" class="cover-art" loading="lazy">
                     <div class="play-overlay">
                         <div class="play-circle"><i class="fas fa-play"></i></div>
+                    </div>
+
+                    <div class="cover-drawer" aria-label="Spirit Drift tracklist">
+                        <div class="cd-header">
+                            <span>Spirit Drift • 3 Tracks</span>
+                            <button type="button" class="cd-close" aria-label="Close tracklist"><i class="fas fa-xmark"></i></button>
+                        </div>
+                        <div class="cd-list">
+                            <button type="button" class="cd-row" data-track-row="2">
+                                <span class="cd-row-left">
+                                    <span class="cd-num">01</span>
+                                    <span class="cd-name">Ippolo - Spirit Drift (Original Mix)</span>
+                                </span>
+                                <i class="fas fa-play cd-icon"></i>
+                            </button>
+                            <button type="button" class="cd-row" data-track-row="3">
+                                <span class="cd-row-left">
+                                    <span class="cd-num">02</span>
+                                    <span class="cd-name">Ippolo - Spirit Drift (4Moon Music Remix)</span>
+                                </span>
+                                <i class="fas fa-play cd-icon"></i>
+                            </button>
+                            <button type="button" class="cd-row" data-track-row="4">
+                                <span class="cd-row-left">
+                                    <span class="cd-num">03</span>
+                                    <span class="cd-name">Ippolo - Spirit Drift (Chriss V &amp; Olart Remix)</span>
+                                </span>
+                                <i class="fas fa-play cd-icon"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div class="track-info">
                     <h2 class="track-title">Spirit Drift</h2>
                     <div class="track-desc">Single</div>
-                    <a href="https://go.protonradio.com/r/rl0fxJkk7pxWE" target="_blank" class="listen-btn fanlink-btn">
-                        <i class="fas fa-play"></i> Listen Now
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://go.protonradio.com/r/rl0fxJkk7pxWE" target="_blank" class="listen-btn fanlink-btn">
+                            <i class="fas fa-play"></i> Listen Now
+                        </a>
+                        <button type="button" class="tracks-toggle-btn" aria-expanded="false">
+                            <i class="fas fa-list-ul"></i> Tracks (3)
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="release-card stagger-item tilt-card" data-track-card="2">
-                <div class="cover-wrap play-trigger" data-track-index="2" role="button" tabindex="0" aria-label="Play Cascade preview">
+            <!-- CASCADE -->
+            <div class="release-card stagger-item tilt-card" data-release-card="cascade">
+                <div class="cover-wrap play-trigger" data-track-index="5" role="button" tabindex="0" aria-label="Play Cascade">
+                    <span class="cover-count-badge single-preview-badge"><i class="fas fa-play"></i> Preview</span>
                     <img src="track1.jpg" alt="Cascade Cover" class="cover-art" loading="lazy">
                     <div class="play-overlay">
                         <div class="play-circle"><i class="fas fa-play"></i></div>
@@ -1566,14 +2136,18 @@
                 <div class="track-info">
                     <h2 class="track-title">Cascade</h2>
                     <div class="track-desc">Radio Edit</div>
-                    <a href="https://open.spotify.com/track/4abrsIl3C6A3lK8H0OG8Gz?si=21b6db60d1ab4f48" target="_blank" class="listen-btn sp-btn">
-                        <i class="fab fa-spotify"></i> Listen on Spotify
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://open.spotify.com/track/4abrsIl3C6A3lK8H0OG8Gz?si=21b6db60d1ab4f48" target="_blank" class="listen-btn sp-btn">
+                            <i class="fab fa-spotify"></i> Listen on Spotify
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <div class="release-card stagger-item tilt-card" data-track-card="3">
-                <div class="cover-wrap play-trigger" data-track-index="3" role="button" tabindex="0" aria-label="Play M.o.o.N preview">
+            <!-- M.o.o.N -->
+            <div class="release-card stagger-item tilt-card" data-release-card="moon">
+                <div class="cover-wrap play-trigger" data-track-index="6" role="button" tabindex="0" aria-label="Play M.o.o.N">
+                    <span class="cover-count-badge single-preview-badge"><i class="fas fa-play"></i> Preview</span>
                     <img src="track2.jpg" alt="M.o.o.N Cover" class="cover-art" loading="lazy">
                     <div class="play-overlay">
                         <div class="play-circle"><i class="fas fa-play"></i></div>
@@ -1582,25 +2156,57 @@
                 <div class="track-info">
                     <h2 class="track-title">M.o.o.N</h2>
                     <div class="track-desc">Extended Mix</div>
-                    <a href="https://www.beatport.com/release/moon/5496262" target="_blank" class="listen-btn bp-btn">
-                        <i class="fas fa-cart-shopping"></i> Buy on Beatport
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://www.beatport.com/release/moon/5496262" target="_blank" class="listen-btn bp-btn">
+                            <i class="fas fa-cart-shopping"></i> Buy on Beatport
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <div class="release-card stagger-item tilt-card" data-track-card="4">
-                <div class="cover-wrap play-trigger" data-track-index="4" role="button" tabindex="0" aria-label="Play A Ray Of Sunshine preview">
+            <!-- A RAY OF SUNSHINE (2 ТРЕКА) -->
+            <div class="release-card stagger-item tilt-card" data-release-card="ray-of-sunshine">
+                <div class="cover-wrap play-trigger" data-track-index="7" role="button" tabindex="0" aria-label="Play A Ray Of Sunshine">
+                    <span class="cover-count-badge">2 Tracks</span>
                     <img src="track3.jpg" alt="A Ray Of Sunshine Cover" class="cover-art" loading="lazy">
                     <div class="play-overlay">
                         <div class="play-circle"><i class="fas fa-play"></i></div>
+                    </div>
+
+                    <div class="cover-drawer" aria-label="A Ray Of Sunshine tracklist">
+                        <div class="cd-header">
+                            <span>A Ray Of Sunshine • 2 Tracks</span>
+                            <button type="button" class="cd-close" aria-label="Close tracklist"><i class="fas fa-xmark"></i></button>
+                        </div>
+                        <div class="cd-list">
+                            <button type="button" class="cd-row" data-track-row="7">
+                                <span class="cd-row-left">
+                                    <span class="cd-num">01</span>
+                                    <span class="cd-name">Ippolo - A Ray of Sunshine</span>
+                                </span>
+                                <i class="fas fa-play cd-icon"></i>
+                            </button>
+                            <button type="button" class="cd-row" data-track-row="8">
+                                <span class="cd-row-left">
+                                    <span class="cd-num">02</span>
+                                    <span class="cd-name">Ippolo - A Ray of Sunshine (Fran Baigo Remix)</span>
+                                </span>
+                                <i class="fas fa-play cd-icon"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
                 <div class="track-info">
                     <h2 class="track-title">A Ray Of Sunshine</h2>
                     <div class="track-desc">EP</div>
-                    <a href="https://soundcloud.com/coraltiderecords/sets/a-ray-of-sunshine-ct008?si=6f099a79cb6b43588154da638c8c0ae3&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" class="listen-btn sc-btn">
-                        <i class="fab fa-soundcloud"></i> On SoundCloud
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://soundcloud.com/coraltiderecords/sets/a-ray-of-sunshine-ct008?si=6f099a79cb6b43588154da638c8c0ae3&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" target="_blank" class="listen-btn sc-btn">
+                            <i class="fab fa-soundcloud"></i> On SoundCloud
+                        </a>
+                        <button type="button" class="tracks-toggle-btn" aria-expanded="false">
+                            <i class="fas fa-list-ul"></i> Tracks (2)
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -1612,7 +2218,7 @@
             Stream On
         </div>
 
-        <div class="platforms-grid stagger-group" data-stagger="110">
+        <div class="platforms-grid stagger-group" data-stagger="95">
             
             <a href="https://open.spotify.com/artist/4B4pq3m4pT9HcpXyIOo0Tm?si=uPIMJ5UZRhORhw5kqZC7Tw" target="_blank" class="platform-item plat-sp stagger-item">
                 <div class="platform-icon"><i class="fab fa-spotify"></i></div>
@@ -1629,6 +2235,18 @@
                 <span class="platform-name">SoundCloud</span>
             </a>
 
+            <!-- ВСТАВЬ ССЫЛКУ НА APPLE MUSIC ВМЕСТО # -->
+            <a href="#" data-pending-link="apple-music" class="platform-item plat-am stagger-item">
+                <div class="platform-icon"><i class="fab fa-apple"></i></div>
+                <span class="platform-name">Apple Music</span>
+            </a>
+
+            <!-- ВСТАВЬ ССЫЛКУ НА YOUTUBE ВМЕСТО # -->
+            <a href="#" data-pending-link="youtube" class="platform-item plat-yt stagger-item">
+                <div class="platform-icon"><i class="fab fa-youtube"></i></div>
+                <span class="platform-name">YouTube</span>
+            </a>
+
         </div>
     </section>
 
@@ -1637,10 +2255,10 @@
             <div class="bio-text anim-reveal">
                 <h2>ABOUT ME</h2>
                 <p>
-                    <b>IPPOLO</b> is an electronic music producer based in <b>Minsk, Belarus</b>. With roots tracing back to the vibrant club scene of the 90s, he has evolved a unique style that blends Organic House, Progressive, and Trance.
+                    <b>IPPOLO</b> is an electronic music producer and DJ based in <b>Minsk, Belarus</b>. With roots tracing back to the vibrant club scene of the 90s, he crafts a warm, melodic sound blending Organic House, Progressive House, and Trance.
                 </p>
                 <p>
-                    Inspired by legends like <b>Jean-Michel Jarre, Kraftwerk, and ATB</b>, his tracks have reached the <b>Top 100 on Beatport</b> (Organic House). 
+                    Inspired by electronic pioneers like <b>Jean-Michel Jarre, Kraftwerk, and ATB</b>, his releases on imprints such as <b>The Purr, Rynth, and Coral Tide</b> have earned international DJ and radio support, reaching the <b>Top 50 on Beatport</b> (Organic House).
                 </p>
                 
                 <p style="font-style: italic; color: #fff;">
@@ -1690,7 +2308,12 @@
             Available for festivals & club shows worldwide
         </p>
        
-        <a href="mailto:dj.ippolo@gmail.com?subject=Booking%20Request" class="email-link anim-reveal">dj.ippolo@gmail.com</a>
+        <div class="email-row anim-reveal">
+            <a href="mailto:dj.ippolo@gmail.com?subject=Booking%20Request" id="booking-email" class="email-link" title="Click to copy email">dj.ippolo@gmail.com</a>
+            <button type="button" id="copy-email-btn" class="copy-email-btn" title="Copy email" aria-label="Copy email address">
+                <i class="far fa-copy"></i>
+            </button>
+        </div>
 
         <div class="socials stagger-group" data-stagger="70">
             <a href="https://www.instagram.com/dj_ippolo/" target="_blank" class="social-icon social-ig stagger-item"><i class="fab fa-instagram"></i></a>
@@ -1706,6 +2329,23 @@
         <div>© 2026 IPPOLO Music. All rights reserved.</div>
     </footer>
 
+    <!-- УВЕДОМЛЕНИЕ О КОПИРОВАНИИ ПОЧТЫ -->
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+        <i class="fas fa-check"></i>
+        <span>Email copied: dj.ippolo@gmail.com</span>
+    </div>
+
+    <!-- === ВЫДВИЖНОЙ ТРЕКЛИСТ НАД МИНИ-ПЛЕЕРОМ === -->
+    <div id="mp-drawer" class="mp-drawer" aria-hidden="true">
+        <div class="mp-drawer-header">
+            <span id="mp-drawer-title" class="mp-drawer-title">Tracklist</span>
+            <button id="mp-drawer-close" type="button" class="mp-btn" aria-label="Close tracklist">
+                <i class="fas fa-xmark"></i>
+            </button>
+        </div>
+        <div id="mp-drawer-list" class="mp-drawer-list"></div>
+    </div>
+
     <!-- === ВСТРОЕННЫЙ МИНИ-ПЛЕЕР === -->
     <div id="mini-player" class="mini-player" role="region" aria-label="Track preview player">
         <div class="mp-track">
@@ -1714,10 +2354,10 @@
             </div>
             <div class="mp-meta">
                 <div class="mp-title-row">
-                    <span id="mp-title" class="mp-title">Duality</span>
-                    <span class="mp-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span id="mp-title" class="mp-title">Ippolo - Inua (Extended Mix)</span>
+                    <span id="mp-eq" class="mp-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 </div>
-                <div id="mp-sub" class="mp-sub">The Purr • EP</div>
+                <div id="mp-sub" class="mp-sub">Duality EP • The Purr</div>
             </div>
         </div>
 
@@ -1745,6 +2385,10 @@
         </div>
 
         <div class="mp-right">
+            <button id="mp-list-btn" type="button" class="mp-list-btn" title="Release tracklist" aria-expanded="false">
+                <i class="fas fa-list-ul"></i>
+                <span id="mp-list-badge">1/2</span>
+            </button>
             <div class="mp-volume">
                 <button id="mp-mute" type="button" class="mp-btn" aria-label="Mute or unmute">
                     <i class="fas fa-volume-high"></i>
@@ -1772,41 +2416,92 @@
             const isFinePointer = window.matchMedia('(pointer: fine)').matches;
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // === 0. ПЛЕЙЛИСТ ПРЕВЬЮ-ТРЕКОВ (ПОЛОЖИТЕ MP3 В ПАПКУ audio/) ===
+            // === 0. ПЛЕЙЛИСТ ВСЕХ ТРЕКОВ И РЕМИКСОВ (ФАЙЛЫ В ПАПКЕ audio/) ===
             const PLAYLIST = [
+                // Duality EP (0, 1)
                 {
-                    title: 'Duality',
-                    subtitle: 'The Purr • EP',
+                    releaseId: 'duality',
+                    releaseName: 'Duality EP',
+                    title: 'Ippolo - Inua (Extended Mix)',
+                    subtitle: 'Duality EP • The Purr',
                     cover: 'duality-cover.jpg',
-                    src: 'audio/duality.mp3',
+                    src: 'audio/inua.mp3',
                     url: 'https://go.protonradio.com/r/rlBSuD-GtyTc4'
                 },
                 {
-                    title: 'Spirit Drift',
-                    subtitle: 'Single',
+                    releaseId: 'duality',
+                    releaseName: 'Duality EP',
+                    title: 'Ippolo - Lumina (Extended Mix)',
+                    subtitle: 'Duality EP • The Purr',
+                    cover: 'duality-cover.jpg',
+                    src: 'audio/lumina.mp3',
+                    url: 'https://go.protonradio.com/r/rlBSuD-GtyTc4'
+                },
+                // Spirit Drift (2, 3, 4)
+                {
+                    releaseId: 'spirit-drift',
+                    releaseName: 'Spirit Drift',
+                    title: 'Ippolo - Spirit Drift (Original Mix)',
+                    subtitle: 'Spirit Drift',
                     cover: 'spirit-drift.jpg',
                     src: 'audio/spirit-drift.mp3',
                     url: 'https://go.protonradio.com/r/rl0fxJkk7pxWE'
                 },
                 {
-                    title: 'Cascade',
+                    releaseId: 'spirit-drift',
+                    releaseName: 'Spirit Drift',
+                    title: 'Ippolo - Spirit Drift (4Moon Music Remix)',
+                    subtitle: 'Spirit Drift',
+                    cover: 'spirit-drift.jpg',
+                    src: 'audio/spirit-drift-4moon-remix.mp3',
+                    url: 'https://go.protonradio.com/r/rl0fxJkk7pxWE'
+                },
+                {
+                    releaseId: 'spirit-drift',
+                    releaseName: 'Spirit Drift',
+                    title: 'Ippolo - Spirit Drift (Chriss V & Olart Remix)',
+                    subtitle: 'Spirit Drift',
+                    cover: 'spirit-drift.jpg',
+                    src: 'audio/spirit-drift-chriss-v-olart-remix.mp3',
+                    url: 'https://go.protonradio.com/r/rl0fxJkk7pxWE'
+                },
+                // Cascade (5)
+                {
+                    releaseId: 'cascade',
+                    releaseName: 'Cascade',
+                    title: 'Ippolo - Cascade (Radio Edit)',
                     subtitle: 'Radio Edit',
                     cover: 'track1.jpg',
                     src: 'audio/cascade.mp3',
                     url: 'https://open.spotify.com/track/4abrsIl3C6A3lK8H0OG8Gz?si=21b6db60d1ab4f48'
                 },
+                // M.o.o.N (6)
                 {
-                    title: 'M.o.o.N',
+                    releaseId: 'moon',
+                    releaseName: 'M.o.o.N',
+                    title: 'Ippolo - M.o.o.N (Extended Mix)',
                     subtitle: 'Extended Mix',
                     cover: 'track2.jpg',
                     src: 'audio/moon.mp3',
                     url: 'https://www.beatport.com/release/moon/5496262'
                 },
+                // A Ray Of Sunshine (7, 8)
                 {
-                    title: 'A Ray Of Sunshine',
-                    subtitle: 'Coral Tide • EP',
+                    releaseId: 'ray-of-sunshine',
+                    releaseName: 'A Ray Of Sunshine',
+                    title: 'Ippolo - A Ray of Sunshine',
+                    subtitle: 'A Ray Of Sunshine • EP',
                     cover: 'track3.jpg',
                     src: 'audio/a-ray-of-sunshine.mp3',
+                    url: 'https://soundcloud.com/coraltiderecords/sets/a-ray-of-sunshine-ct008?si=6f099a79cb6b43588154da638c8c0ae3&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing'
+                },
+                {
+                    releaseId: 'ray-of-sunshine',
+                    releaseName: 'A Ray Of Sunshine',
+                    title: 'Ippolo - A Ray of Sunshine (Fran Baigo Remix)',
+                    subtitle: 'A Ray Of Sunshine • EP',
+                    cover: 'track3.jpg',
+                    src: 'audio/a-ray-of-sunshine-fran-baigo-remix.mp3',
                     url: 'https://soundcloud.com/coraltiderecords/sets/a-ray-of-sunshine-ct008?si=6f099a79cb6b43588154da638c8c0ae3&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing'
                 }
             ];
@@ -2047,7 +2742,105 @@
                 navMenu.classList.remove('active');
             }));
 
-            // === 8. ЛОГИКА ВСТРОЕННОГО МИНИ-ПЛЕЕРА ===
+            // Защита от скачка страницы для кнопок с временной заглушкой #
+            document.querySelectorAll('a[data-pending-link]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.getAttribute('href') === '#') {
+                        e.preventDefault();
+                    }
+                });
+            });
+
+            // === 7.5. КОПИРОВАНИЕ ПОЧТЫ В ОДИН КЛИК ===
+            const emailAddress = 'dj.ippolo@gmail.com';
+            const bookingEmailLink = document.getElementById('booking-email');
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const copyToast = document.getElementById('copy-toast');
+            let toastTimer = null;
+
+            function copyBookingEmail() {
+                const showCopiedFeedback = () => {
+                    if (copyToast) {
+                        copyToast.classList.add('show');
+                        clearTimeout(toastTimer);
+                        toastTimer = setTimeout(() => {
+                            copyToast.classList.remove('show');
+                        }, 2400);
+                    }
+                    if (copyEmailBtn) {
+                        copyEmailBtn.innerHTML = '<i class="fas fa-check" style="color:#00e5ff;"></i>';
+                        setTimeout(() => {
+                            copyEmailBtn.innerHTML = '<i class="far fa-copy"></i>';
+                        }, 2000);
+                    }
+                };
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(emailAddress).then(showCopiedFeedback).catch(() => {});
+                } else {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = emailAddress;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        showCopiedFeedback();
+                    } catch (err) {}
+                    document.body.removeChild(tempInput);
+                }
+            }
+
+            if (bookingEmailLink) {
+                bookingEmailLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    copyBookingEmail();
+                });
+            }
+
+            if (copyEmailBtn) {
+                copyEmailBtn.addEventListener('click', copyBookingEmail);
+            }
+
+            // === 8. ШТОРКИ ТРЕКЛИСТОВ В КАРТОЧКАХ ===
+            function closeAllCardDrawers(exceptWrap = null) {
+                document.querySelectorAll('.cover-wrap.drawer-open').forEach(wrap => {
+                    if (wrap === exceptWrap) return;
+                    wrap.classList.remove('drawer-open');
+                    const card = wrap.closest('.release-card');
+                    const btn = card ? card.querySelector('.tracks-toggle-btn') : null;
+                    if (btn) {
+                        btn.classList.remove('active');
+                        btn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.tracks-toggle-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.release-card');
+                    const wrap = card ? card.querySelector('.cover-wrap') : null;
+                    if (!wrap) return;
+
+                    const willOpen = !wrap.classList.contains('drawer-open');
+                    closeAllCardDrawers(wrap);
+                    wrap.classList.toggle('drawer-open', willOpen);
+                    btn.classList.toggle('active', willOpen);
+                    btn.setAttribute('aria-expanded', String(willOpen));
+                });
+            });
+
+            document.querySelectorAll('.cover-drawer').forEach(drawer => {
+                drawer.addEventListener('click', (e) => e.stopPropagation());
+            });
+
+            document.querySelectorAll('.cd-close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeAllCardDrawers();
+                });
+            });
+
+            // === 9. ЛОГИКА ВСТРОЕННОГО МИНИ-ПЛЕЕРА ===
             const audio = document.getElementById('audio-engine');
             const playerBar = document.getElementById('mini-player');
             const mpCover = document.getElementById('mp-cover');
@@ -2065,10 +2858,17 @@
             const mpProgressFill = document.getElementById('mp-progress-fill');
             const mpVolBar = document.getElementById('mp-vol-bar');
             const mpVolFill = document.getElementById('mp-vol-fill');
+            const mpListBtn = document.getElementById('mp-list-btn');
+            const mpListBadge = document.getElementById('mp-list-badge');
+            const mpDrawer = document.getElementById('mp-drawer');
+            const mpDrawerTitle = document.getElementById('mp-drawer-title');
+            const mpDrawerList = document.getElementById('mp-drawer-list');
+            const mpDrawerClose = document.getElementById('mp-drawer-close');
 
             let currentTrackIndex = -1;
             let lastVolume = 0.8;
             audio.volume = lastVolume;
+            audio.muted = false;
 
             function formatTime(sec) {
                 if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -2077,29 +2877,85 @@
                 return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
             }
 
+            function renderPlayerDrawer() {
+                if (currentTrackIndex < 0) return;
+                const currentTrack = PLAYLIST[currentTrackIndex];
+                const releaseTracks = PLAYLIST
+                    .map((t, idx) => ({ ...t, idx }))
+                    .filter(t => t.releaseId === currentTrack.releaseId);
+
+                const isMulti = releaseTracks.length > 1;
+                const itemsToShow = isMulti
+                    ? releaseTracks
+                    : PLAYLIST.map((t, idx) => ({ ...t, idx }));
+
+                const posInGroup = isMulti
+                    ? releaseTracks.findIndex(t => t.idx === currentTrackIndex) + 1
+                    : currentTrackIndex + 1;
+
+                mpListBadge.textContent = `${posInGroup}/${itemsToShow.length}`;
+                mpDrawerTitle.textContent = isMulti
+                    ? `${currentTrack.releaseName} — Tracklist (${releaseTracks.length})`
+                    : `All Tracks (${PLAYLIST.length})`;
+
+                const isPlaying = !audio.paused && !audio.ended;
+                mpDrawerList.innerHTML = itemsToShow.map((item, pos) => {
+                    const active = item.idx === currentTrackIndex;
+                    const iconClass = active && isPlaying ? 'fa-pause' : 'fa-play';
+                    const num = String(pos + 1).padStart(2, '0');
+                    return `
+                        <button type="button" class="mp-drawer-row ${active ? 'active' : ''}" data-drawer-track="${item.idx}">
+                            <span class="mp-drawer-row-left">
+                                <span class="mp-drawer-num">${num}</span>
+                                <span class="mp-drawer-name">${item.title}</span>
+                            </span>
+                            <span class="mp-drawer-tag">
+                                ${isMulti ? '' : `${item.releaseName} • `}<i class="fas ${iconClass}" style="color:#00e5ff; margin-left:6px;"></i>
+                            </span>
+                        </button>
+                    `;
+                }).join('');
+
+                mpDrawerList.querySelectorAll('[data-drawer-track]').forEach(row => {
+                    row.addEventListener('click', () => {
+                        const idx = parseInt(row.dataset.drawerTrack, 10);
+                        loadAndPlayTrack(idx);
+                    });
+                });
+            }
+
             function syncCardsUI() {
                 const isPlaying = !audio.paused && !audio.ended && currentTrackIndex !== -1;
+                const activeReleaseId = currentTrackIndex !== -1 ? PLAYLIST[currentTrackIndex].releaseId : null;
 
                 playerBar.classList.toggle('playing', isPlaying);
                 mpPlayBtn.innerHTML = isPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
 
-                document.querySelectorAll('[data-track-card]').forEach(card => {
-                    const idx = parseInt(card.dataset.trackCard, 10);
-                    const active = isPlaying && idx === currentTrackIndex;
+                document.querySelectorAll('[data-release-card]').forEach(card => {
+                    const relId = card.dataset.releaseCard;
+                    const active = isPlaying && relId === activeReleaseId;
                     card.classList.toggle('is-playing', active);
 
                     const circleIcon = card.querySelector('.play-circle i');
                     if (circleIcon) {
                         circleIcon.className = active ? 'fas fa-pause' : 'fas fa-play';
                     }
+                });
 
-                    const pillBtn = card.querySelector('.preview-pill-btn');
-                    if (pillBtn) {
-                        pillBtn.innerHTML = active
-                            ? '<i class="fas fa-pause"></i> <span>Pause</span>'
-                            : '<i class="fas fa-play"></i> <span>Preview</span>';
+                document.querySelectorAll('[data-track-row]').forEach(row => {
+                    const idx = parseInt(row.dataset.trackRow, 10);
+                    const isCurrent = idx === currentTrackIndex;
+                    const rowPlaying = isPlaying && isCurrent;
+                    row.classList.toggle('active', isCurrent);
+
+                    const icon = row.querySelector('.ftr-icon, .cd-icon');
+                    if (icon) {
+                        icon.classList.remove('fa-play', 'fa-pause');
+                        icon.classList.add(rowPlaying ? 'fa-pause' : 'fa-play');
                     }
                 });
+
+                renderPlayerDrawer();
             }
 
             function loadAndPlayTrack(index) {
@@ -2143,21 +2999,48 @@
                 syncCardsUI();
             }
 
+            // Клик по обложке релиза
             document.querySelectorAll('.play-trigger').forEach(trigger => {
                 const handleTrigger = () => {
-                    const idx = parseInt(trigger.dataset.trackIndex, 10);
-                    loadAndPlayTrack(idx);
+                    const defaultIdx = parseInt(trigger.dataset.trackIndex, 10);
+                    const card = trigger.closest('[data-release-card]');
+                    const relId = card ? card.dataset.releaseCard : null;
+
+                    if (relId && currentTrackIndex !== -1 && PLAYLIST[currentTrackIndex].releaseId === relId) {
+                        loadAndPlayTrack(currentTrackIndex);
+                    } else {
+                        loadAndPlayTrack(defaultIdx);
+                    }
                 };
                 trigger.addEventListener('click', handleTrigger);
-                if (trigger.tagName !== 'BUTTON') {
-                    trigger.addEventListener('keydown', (e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            handleTrigger();
-                        }
-                    });
-                }
+                trigger.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleTrigger();
+                    }
+                });
             });
+
+            // Клик по конкретному треку в Duality или в шторке карточки
+            document.querySelectorAll('[data-track-row]').forEach(row => {
+                row.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(row.dataset.trackRow, 10);
+                    loadAndPlayTrack(idx);
+                });
+            });
+
+            // Открытие/закрытие выдвижного списка в нижнем плеере
+            function togglePlayerDrawer(forceState) {
+                const willOpen = typeof forceState === 'boolean' ? forceState : !mpDrawer.classList.contains('open');
+                mpDrawer.classList.toggle('open', willOpen);
+                mpDrawer.setAttribute('aria-hidden', String(!willOpen));
+                mpListBtn.classList.toggle('active', willOpen);
+                mpListBtn.setAttribute('aria-expanded', String(willOpen));
+            }
+
+            mpListBtn.addEventListener('click', () => togglePlayerDrawer());
+            mpDrawerClose.addEventListener('click', () => togglePlayerDrawer(false));
 
             mpPlayBtn.addEventListener('click', () => {
                 if (currentTrackIndex === -1) {
@@ -2180,6 +3063,7 @@
             mpCloseBtn.addEventListener('click', () => {
                 audio.pause();
                 audio.currentTime = 0;
+                togglePlayerDrawer(false);
                 playerBar.classList.remove('visible');
                 document.body.classList.remove('player-open');
                 syncCardsUI();
@@ -2190,6 +3074,23 @@
                 const rect = mpProgressBar.getBoundingClientRect();
                 const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
                 audio.currentTime = ratio * audio.duration;
+            });
+
+            // Горячие клавиши плеера: Пробел (Play/Pause) и стрелки ±5 сек
+            document.addEventListener('keydown', (e) => {
+                const tag = e.target ? e.target.tagName : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target.isContentEditable) return;
+
+                if (e.code === 'Space' && currentTrackIndex !== -1 && tag !== 'BUTTON' && tag !== 'A') {
+                    e.preventDefault();
+                    loadAndPlayTrack(currentTrackIndex);
+                } else if (e.code === 'ArrowRight' && currentTrackIndex !== -1 && Number.isFinite(audio.duration)) {
+                    e.preventDefault();
+                    audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+                } else if (e.code === 'ArrowLeft' && currentTrackIndex !== -1 && Number.isFinite(audio.duration)) {
+                    e.preventDefault();
+                    audio.currentTime = Math.max(0, audio.currentTime - 5);
+                }
             });
 
             function updateVolumeUI() {
@@ -2253,7 +3154,7 @@
 
             updateVolumeUI();
 
-            // === 9. 3D-ВОЛНА ИЗ ЧАСТИЦ (THREE.JS) ===
+            // === 10. 3D-ВОЛНА ИЗ ЧАСТИЦ (THREE.JS) ===
             if (typeof window.THREE !== 'undefined' && !prefersReducedMotion) {
                 try {
                     const canvas = document.getElementById('bg-canvas');
